@@ -1,0 +1,11 @@
+{
+  "name": "Khuakhua ChunkFlow — Học Ngoại Ngữ Theo Cụm Từ",
+  "short_name": "ChunkFlow",
+  "description": "Lộ trình học ngoại ngữ theo cụm từ (Chunking & Collocations) từ 0 tới Great qua 3 bước phản xạ.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#080d1a",
+  "theme_color": "#3b82f6",
+  "orientation": "portrait-primary",
+  "lang": "vi"
+}

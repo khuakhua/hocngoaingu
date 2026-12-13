@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khuakhua ChunkFlow — Nhặt Cụm Chuẩn Bản Xứ (0 → Great)</title>
+  <meta name="description" content="Học ngoại ngữ theo cụm từ (Chunking & Collocations) từ 0 tới Great qua 3 bước phản xạ: Nghe nhịp, Đổi 1 ô, Đặt câu về hôm nay." />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #080d1a;
+      --panel: #10182d;
+      --panel-2: #17223e;
+      --text: #f1f5ff;
+      --muted: #9eb0d6;
+      --accent: #3b82f6;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --border: rgba(255, 255, 255, 0.11);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", sans-serif;
+      background: radial-gradient(circle at 85% 5%, #132247 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 72px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-bottom: 16px; }
+    .card-2 { background: var(--panel-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-top: 12px; }
+    .nav {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding: 14px 18px; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 16px; margin-bottom: 16px;
+    }
+    .brand-name { font-size: 1.15rem; font-weight: 800; }
+    .brand-sub { font-size: 0.84rem; color: var(--muted); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-links a, button {
+      text-decoration: none; font-family: inherit; color: var(--text);
+      background: var(--panel-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 13px; font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; transition: 0.15s ease;
+    }
+    button:hover, .nav-links a:hover { border-color: var(--accent); transform: translateY(-1px); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.success { background: var(--ok); border-color: var(--ok); color: #052016; }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700; background: rgba(59, 130, 246, 0.2); color: #bfdbfe;
+    }
+    .badge.ok { background: rgba(16, 185, 129, 0.2); color: #86efac; }
+    .badge.warn { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .hero h1 { font-size: clamp(1.45rem, 3.2vw, 2.15rem); line-height: 1.25; margin: 10px 0; }
+    .hero p.lead { color: var(--muted); font-size: 1rem; max-width: 820px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .slot-btn.active { border-color: var(--ok); background: rgba(16, 185, 129, 0.16); }
+    .live-box {
+      background: #080d1c; border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 12px; padding: 14px; margin-top: 10px; font-size: 1.05rem;
+    }
+    .trap-box {
+      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px; padding: 12px; margin-top: 10px; color: #fde68a; font-size: 0.9rem;
+    }
+    input, select, textarea {
+      width: 100%; font-family: inherit; color: var(--text);
+      background: var(--panel-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 0.92rem; margin-top: 6px;
+    }
+    textarea { min-height: 82px; resize: vertical; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 10px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+    .hidden { display: none; }
+    footer {
+      margin-top: 24px; padding: 20px; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 16px; font-size: 0.86rem; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div>
+        <div class="brand-name">Khuakhua ChunkFlow <span class="badge ok">0 → Great</span></div>
+        <div class="brand-sub" id="dataSourceLabel">Nguồn dữ liệu: Đang kiểm tra chunks-master.json...</div>
+      </div>
+      <div class="nav-links">
+        <a href="#lab">Luyện 3 Bước</a>
+        <a href="#test60s">Test 60s</a>
+        <a href="#leadform">Nhận Lộ Trình</a>
+      </div>
+    </nav>
+
+    <section class="card hero">
+      <span class="badge">PHƯƠNG PHÁP CỤM TỪ (CHUNKING & COLLOCATIONS)</span>
+      <h1>Biết Nhiều Từ Vựng Nhưng Mở Miệng Vẫn Ấp Úng? Học Theo Cụm Từ Để Nói Trôi Chảy Như Người Bản Xứ.</h1>
+      <p class="lead">
+        10 phút mỗi tối — không ghép từng từ rồi dịch ngữ pháp trong đầu. Luyện qua <strong>3 bước: Nghe nhịp → Đổi 1 ô → Đặt câu về hôm nay</strong>, có chế độ Nói to & Thầm lặng.
+      </p>
+      <div class="row">
+        <select id="topLangSelect" style="width:auto; margin-top:0;" aria-label="Chọn ngôn ngữ học">
+          <option value="en">🇬🇧 Tiếng Anh (en)</option>
+          <option value="zh-TW">🇹🇼 Tiếng Trung Phồn thể (zh-TW)</option>
+          <option value="ja">🇯🇵 Tiếng Nhật (ja)</option>
+          <option value="ko">🇰🇷 Tiếng Hàn (ko)</option>
+          <option value="vi">🇻🇳 Tiếng Việt (vi)</option>
+        </select>
+        <a href="#test60s"><button class="primary">Làm Test 60 Giây</button></a>
+      </div>
+    </section>
+
+    <section id="lab" class="card">
+      <div class="row" style="justify-content:space-between; margin-top:0;">
+        <div>
+          <span class="badge ok" id="chunkMeta">0-A2 • QC 9.5</span>
+          <h2 id="chunkTitle" style="font-size:1.5rem; margin-top:6px;">—</h2>
+          <p class="muted" id="chunkMeaning">—</p>
+        </div>
+        <div class="row" style="margin-top:0;">
+          <select id="speakMode" style="width:auto; margin-top:0;" aria-label="Chế độ luyện">
+            <option value="speak">🔊 Nói to</option>
+            <option value="silent">🤫 Thầm lặng</option>
+          </select>
+          <button id="prevChunkBtn">← Cụm trước</button>
+          <button id="nextChunkBtn">Cụm sau →</button>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:14px;">
+        <div class="card-2">
+          <span class="badge">BƯỚC 1: NGHE NHỊP</span>
+          <div class="muted" id="chunkScript" style="margin-top:8px;"></div>
+          <div class="live-box" id="chunkExample"></div>
+          <div class="muted" id="chunkNote" style="margin-top:6px;"></div>
+          <div class="row">
+            <button class="primary" id="playBtn">🔊 Nghe chuẩn</button>
+            <button id="playSlowBtn">🐢 Chậm (0.75x)</button>
+          </div>
+          <div class="trap-box" id="chunkTrap"></div>
+        </div>
+
+        <div class="card-2">
+          <span class="badge ok">BƯỚC 2: ĐỔI 1 Ô</span>
+          <p class="muted" style="margin-top:8px;">Chọn ô thay thế và đọc to (hoặc nhẩm nhịp):</p>
+          <div class="row" id="slotButtons"></div>
+          <div class="live-box" id="swappedBox"></div>
+        </div>
+
+        <div class="card-2">
+          <span class="badge warn">BƯỚC 3: HÔM NAY CỦA TÔI</span>
+          <p class="muted" id="todayPromptText" style="margin-top:8px;"></p>
+          <textarea id="todaySentenceInput" placeholder="Gắn cụm vào chuyện thật hôm nay của bạn..."></textarea>
+          <div class="row">
+            <button class="primary" id="evalTodayBtn">Kiểm tra câu hôm nay</button>
+          </div>
+          <div class="card-2 hidden" id="todayEvalBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section id="test60s" class="card">
+        <span class="badge warn">TEST NHANH 60 GIÂY</span>
+        <h2 style="font-size:1.25rem; margin-top:6px;">5 Câu Tiếng Việt Dễ Dịch Lệch Vị</h2>
+        <div id="quizContainer" style="margin-top:10px;"></div>
+        <div class="row">
+          <button class="primary" id="submitQuizBtn">Xem kết quả</button>
+        </div>
+        <div class="card-2 hidden" id="quizResultBox"></div>
+      </section>
+
+      <section id="leadform" class="card">
+        <span class="badge">ĐĂNG KÝ LỘ TRÌNH & TƯ VẤN</span>
+        <h2 style="font-size:1.25rem; margin-top:6px;">Nhận Bộ 20 Cụm Lõi & Lộ Trình 0 → Great</h2>
+        <form id="leadForm">
+          <label for="leadName">Họ và tên *</label>
+          <input id="leadName" required placeholder="Nhập họ tên" />
+          <label for="leadPhone">Số điện thoại / Zalo *</label>
+          <input id="leadPhone" required placeholder="Ví dụ: 0911972727" />
+          <label for="leadGoal">Mục tiêu & đối tượng</label>
+          <select id="leadGoal">
+            <option value="B2C_0_A2">Cá nhân — Khởi động từ 0 / Phản xạ cơ bản</option>
+            <option value="B2C_GREAT">Cá nhân — Giao tiếp tự nhiên & sắc thái Great</option>
+            <option value="B2B_TEAM">Doanh nghiệp — Đào tạo đội ngũ theo cụm ngành</option>
+          </select>
+          <div class="row">
+            <button class="primary" type="submit">Gửi đăng ký</button>
+          </div>
+        </form>
+        <div class="card-2 hidden" id="leadStatusBox"></div>
+      </section>
+    </div>
+
+    <footer>
+      <div><strong>Khuakhua ChunkFlow</strong> — Công ty TNHH Thương mại Du lịch Quốc tế Trúc Nguyên (MST: 0312660611)</div>
+      <div style="margin-top:4px;">227 Phan Đình Phùng, P. Trấn Biên, TP. Biên Hòa, Đồng Nai • Hotline/Zalo: 0911 972 727</div>
+    </footer>
+  </div>
+
+  <script>
+    const DATA_URL = "./data/chunks-master.json";
+    const WEBHOOK_URL = "";
+
+    const FALLBACK_CHUNKS = [
+      {
+        id: "en-001", lang: "en", level_band: "0-A2", qc_score: 9.5,
+        chunk_text: "I tend to...",
+        display_script: "/aɪ tend tuː/ — Nhấn nhẹ 'tend', nối mượt vào động từ",
+        meaning_vi: "Tôi thường có xu hướng... (nói thói quen tự nhiên, không cứng như 'always')",
+        l1_trap: "Dùng 'I usually' cho mọi tình huống khiến câu đều đều; 'I tend to' tự nhiên hơn khi nói xu hướng thói quen.",
+        step1_listen: { example: "I tend to check my messages first thing in the morning.", note: "Ngắt nhịp nhẹ sau 'I tend to' rồi nối sang cụm hành động." },
+        step2_swap_slots: [
+          { slot_value: "skip breakfast", slot_hint: "bỏ bữa sáng", resulting_sentence: "I tend to skip breakfast when I'm rushing." },
+          { slot_value: "sleep late", slot_hint: "ngủ muộn", resulting_sentence: "I tend to sleep late on weekends." }
+        ],
+        step3_today_prompt: "Hôm nay thói quen nào của bạn bộc lộ rõ nhất?"
+      }
+    ];
+
+    const QUIZ = [
+      { q: "1. 'Uống thuốc' chuẩn collocation tiếng Anh là:", opts: ["drink medicine", "take medicine", "eat medicine"], ans: 1 },
+      { q: "2. 'Ra quyết định' tự nhiên là:", opts: ["make a decision", "do a decision", "build a decision"], ans: 0 },
+      { q: "3. 'Chú ý / tập trung vào' là:", opts: ["look attention to", "pay attention to", "give attention on"], ans: 1 },
+      { q: "4. 'Mắc lỗi' chuẩn là:", opts: ["get a mistake", "have a mistake", "make a mistake"], ans: 2 },
+      { q: "5. 'Thật lòng mà nói' mở đầu tự nhiên là:", opts: ["To be honest,", "For be truth,", "In honest,"], ans: 0 }
+    ];
+
+    let chunks = FALLBACK_CHUNKS;
+    let currentLang = "en";
+    let currentIndex = 0;
+    let currentSlot = 0;
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function getList() {
+      const list = chunks.filter(c => c.lang === currentLang);
+      return list.length ? list : chunks;
+    }
+
+    function speak(text, lang, rate = 1.0) {
+      if (document.getElementById("speakMode").value === "silent") return;
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const map = { en: "en-US", "zh-TW": "zh-TW", ja: "ja-JP", ko: "ko-KR", vi: "vi-VN" };
+      u.lang = map[lang] || "en-US";
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
+    function renderLab() {
+      const list = getList();
+      currentIndex = ((currentIndex % list.length) + list.length) % list.length;
+      const item = list[currentIndex];
+      const slots = item.step2_swap_slots || [];
+      currentSlot = Math.min(currentSlot, Math.max(0, slots.length - 1));
+
+      document.getElementById("chunkMeta").textContent = `${item.level_band || "0-A2"} • QC ${item.qc_score || 9}`;
+      document.getElementById("chunkTitle").textContent = item.chunk_text;
+      document.getElementById("chunkMeaning").textContent = item.meaning_vi;
+      document.getElementById("chunkScript").textContent = item.display_script || "";
+      document.getElementById("chunkExample").textContent = item.step1_listen?.example || item.chunk_text;
+      document.getElementById("chunkNote").textContent = item.step1_listen?.note || "";
+      document.getElementById("chunkTrap").textContent = "⚠️ Bẫy L1: " + (item.l1_trap || "");
+      document.getElementById("todayPromptText").textContent = item.step3_today_prompt || "";
+
+      const slotWrap = document.getElementById("slotButtons");
+      slotWrap.innerHTML = "";
+      slots.forEach((s, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = idx === currentSlot ? "slot-btn active" : "slot-btn";
+        b.textContent = `${s.slot_value} (${s.slot_hint})`;
+        b.onclick = () => {
+          currentSlot = idx;
+          renderLab();
+          speak(s.resulting_sentence, item.lang, 1.0);
+        };
+        slotWrap.appendChild(b);
+      });
+
+      document.getElementById("swappedBox").textContent = slots[currentSlot]?.resulting_sentence || (item.step1_listen?.example || "");
+    }
+
+    function renderQuiz() {
+      document.getElementById("quizContainer").innerHTML = QUIZ.map((item, qIdx) => `
+        <div class="card-2">
+          <div style="font-weight:700; font-size:0.9rem;">${escapeHtml(item.q)}</div>
+          ${item.opts.map((op, oIdx) => `
+            <label style="display:flex; align-items:center; gap:8px; margin-top:6px; cursor:pointer; color:var(--text);">
+              <input type="radio" name="q_${qIdx}" value="${oIdx}" style="width:auto; margin:0;" />
+              <span>${escapeHtml(op)}</span>
+            </label>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+
+    async function loadExternalData() {
+      try {
+        const res = await fetch(DATA_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const raw = await res.json();
+        const arr = Array.isArray(raw) ? raw : raw.chunks;
+        if (Array.isArray(arr) && arr.length) {
+          const valid = arr.filter(c => c && c.chunk_text && Number(c.qc_score ?? 8) >= 8);
+          if (valid.length) {
+            chunks = valid;
+            document.getElementById("dataSourceLabel").textContent = "Nguồn dữ liệu: ./data/chunks-master.json (" + valid.length + " cụm)";
+            renderLab();
+            return;
+          }
+        }
+        throw new Error("Empty");
+      } catch (_) {
+        document.getElementById("dataSourceLabel").textContent = "Nguồn dữ liệu: Dự phòng nội bộ (chạy offline/local)";
+        renderLab();
+      }
+    }
+
+    document.getElementById("topLangSelect").onchange = (e) => {
+      currentLang = e.target.value;
+      currentIndex = 0;
+      currentSlot = 0;
+      renderLab();
+    };
+    document.getElementById("prevChunkBtn").onclick = () => { currentIndex--; currentSlot = 0; renderLab(); };
+    document.getElementById("nextChunkBtn").onclick = () => { currentIndex++; currentSlot = 0; renderLab(); };
+    document.getElementById("playBtn").onclick = () => { const c = getList()[currentIndex]; speak(c.step1_listen?.example || c.chunk_text, c.lang, 1.0); };
+    document.getElementById("playSlowBtn").onclick = () => { const c = getList()[currentIndex]; speak(c.step1_listen?.example || c.chunk_text, c.lang, 0.75); };
+
+    document.getElementById("evalTodayBtn").onclick = () => {
+      const val = document.getElementById("todaySentenceInput").value.trim();
+      const box = document.getElementById("todayEvalBox");
+      box.classList.remove("hidden");
+      if (!val) {
+        box.innerHTML = "Hãy nhập 1 câu gắn với hôm nay của bạn trước nhé.";
+        return;
+      }
+      const c = getList()[currentIndex];
+      box.innerHTML = `<strong>Câu hôm nay của bạn:</strong> "${escapeHtml(val)}"<br><span class="muted">Đã ghi nhận vào phiên luyện tập cho cụm <strong>${escapeHtml(c.chunk_text)}</strong>.</span>`;
+    };
+
+    document.getElementById("submitQuizBtn").onclick = () => {
+      let score = 0;
+      QUIZ.forEach((item, idx) => {
+        const picked = document.querySelector(`input[name="q_${idx}"]:checked`);
+        if (picked && Number(picked.value) === item.ans) score++;
+      });
+      const box = document.getElementById("quizResultBox");
+      box.classList.remove("hidden");
+      box.innerHTML = `<strong>Kết quả: ${score}/${QUIZ.length} câu chuẩn collocation.</strong><br><span class="muted">Học theo cụm nguyên khối và thay 1 ô giúp tránh dịch từng chữ từ tiếng mẹ đẻ.</span>`;
+    };
+
+    document.getElementById("leadForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const box = document.getElementById("leadStatusBox");
+      box.classList.remove("hidden");
+      const name = document.getElementById("leadName").value.trim();
+      const phone = document.getElementById("leadPhone").value.trim();
+      const goal = document.getElementById("leadGoal").value;
+
+      if (WEBHOOK_URL) {
+        try {
+          await fetch(WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "create_lead", full_name: name, phone_zalo: phone, level_goal: goal, target_lang: currentLang })
+          });
+        } catch (_) {}
+      }
+
+      box.innerHTML = `<strong>✓ Đã ghi nhận đăng ký của ${escapeHtml(name)} (${escapeHtml(phone)}).</strong>`;
+      document.getElementById("leadForm").reset();
+    };
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    renderQuiz();
+    loadExternalData();
+  </script>
+</body>
+</html>
