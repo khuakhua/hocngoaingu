@@ -1,0 +1,277 @@
+{
+  "version": "2.0.0",
+  "project": "Khuakhua ChunkFlow",
+  "supported_languages": [
+    "en",
+    "zh-TW",
+    "ja",
+    "ko",
+    "vi"
+  ],
+  "chunks": [
+    {
+      "id": "en-001",
+      "lang": "en",
+      "level_band": "0-A2",
+      "chunk_type": "core_frame",
+      "qc_score": 9.5,
+      "chunk_text": "I tend to...",
+      "display_script": "/aɪ tend tuː/ — Nhấn nhẹ 'tend', nối mượt vào động từ",
+      "meaning_vi": "Tôi thường có xu hướng... (nói thói quen tự nhiên, không cứng như 'always')",
+      "l1_trap": "Dùng 'I usually' cho mọi tình huống khiến câu đều đều; 'I tend to' tự nhiên hơn khi nói xu hướng thói quen.",
+      "step1_listen": {
+        "example": "I tend to check my messages first thing in the morning.",
+        "note": "Ngắt nhịp nhẹ sau 'I tend to' rồi nối sang cụm hành động."
+      },
+      "step2_swap_slots": [
+        {
+          "slot_value": "skip breakfast",
+          "slot_hint": "bỏ bữa sáng",
+          "resulting_sentence": "I tend to skip breakfast when I'm rushing."
+        },
+        {
+          "slot_value": "sleep late",
+          "slot_hint": "ngủ muộn",
+          "resulting_sentence": "I tend to sleep late on weekends."
+        },
+        {
+          "slot_value": "overthink things",
+          "slot_hint": "suy nghĩ quá nhiều",
+          "resulting_sentence": "I tend to overthink things before big decisions."
+        }
+      ],
+      "step3_today_prompt": "Hôm nay thói quen nào của bạn bộc lộ rõ nhất? Thử đặt 1 câu với 'I tend to...'"
+    },
+    {
+      "id": "en-002",
+      "lang": "en",
+      "level_band": "0-A2",
+      "chunk_type": "collocation",
+      "qc_score": 9.5,
+      "chunk_text": "It depends on...",
+      "display_script": "/ɪt dɪˈpendz ɒn/ — Nhấn 'depends', nối nhẹ vào yếu tố quyết định",
+      "meaning_vi": "Tùy thuộc vào... (phản xạ linh hoạt khi chưa chốt được 1 đáp án cố định)",
+      "l1_trap": "Hay bị viết/nói thiếu 'on' hoặc dùng sai thì khi nói về điều kiện thực tế.",
+      "step1_listen": {
+        "example": "It depends on how busy my schedule is today.",
+        "note": "Nghỉ nhịp nhẹ sau 'It depends on' trước khi nêu điều kiện."
+      },
+      "step2_swap_slots": [
+        {
+          "slot_value": "the weather",
+          "slot_hint": "thời tiết",
+          "resulting_sentence": "It depends on the weather."
+        },
+        {
+          "slot_value": "my budget",
+          "slot_hint": "ngân sách",
+          "resulting_sentence": "It depends on my budget this month."
+        },
+        {
+          "slot_value": "how much time I have",
+          "slot_hint": "thời gian có được",
+          "resulting_sentence": "It depends on how much time I have."
+        }
+      ],
+      "step3_today_prompt": "Hôm nay có kế hoạch hay lựa chọn nào đang phụ thuộc vào điều kiện khác không?"
+    },
+    {
+      "id": "en-003",
+      "lang": "en",
+      "level_band": "A2-B2",
+      "chunk_type": "collocation",
+      "qc_score": 9.5,
+      "chunk_text": "make a decision",
+      "display_script": "/meɪk ə dɪˈsɪʒ.ən/ — Đi cặp với 'make', không dùng 'do a decision'",
+      "meaning_vi": "ra quyết định (cùng nhóm 'make a mistake', 'pay attention')",
+      "l1_trap": "Người học dễ dịch 'ra quyết định' thành 'do a decision'. Hãy khóa cặp 'make a decision'.",
+      "step1_listen": {
+        "example": "We need to make a decision before Friday.",
+        "note": "Nhấn 'make' và '-sɪʒ-' trong 'decision'."
+      },
+      "step2_swap_slots": [
+        {
+          "slot_value": "make a mistake",
+          "slot_hint": "mắc lỗi",
+          "resulting_sentence": "Everyone makes a mistake when learning something new."
+        },
+        {
+          "slot_value": "pay attention to details",
+          "slot_hint": "chú ý tiểu tiết",
+          "resulting_sentence": "Please pay attention to details today."
+        },
+        {
+          "slot_value": "make progress",
+          "slot_hint": "tiến bộ",
+          "resulting_sentence": "I'm making steady progress this week."
+        }
+      ],
+      "step3_today_prompt": "Hôm nay bạn có quyết định hay chi tiết nào cần tập trung chú ý không?"
+    },
+    {
+      "id": "en-004",
+      "lang": "en",
+      "level_band": "B1-GREAT",
+      "chunk_type": "discourse_filler",
+      "qc_score": 9.2,
+      "chunk_text": "To be honest,...",
+      "display_script": "/tuː bi ˈɒn.ɪst/ — Mở đầu chia sẻ thẳng thắn, giữ giọng mềm mại",
+      "meaning_vi": "Thật lòng mà nói,... (mở đầu nhận xét hoặc điều chỉnh kỳ vọng)",
+      "l1_trap": "Không lặp lại quá dày trong 1 đoạn hội thoại; dùng đúng lúc muốn nói thật lòng hoặc chốt ý rõ ràng.",
+      "step1_listen": {
+        "example": "To be honest, today was a long day.",
+        "note": "Ngắt nhịp nhẹ sau 'To be honest' trước khi vào ý chính."
+      },
+      "step2_swap_slots": [
+        {
+          "slot_value": "I didn't expect that",
+          "slot_hint": "tôi không ngờ chuyện đó",
+          "resulting_sentence": "To be honest, I didn't expect that."
+        },
+        {
+          "slot_value": "we need more time",
+          "slot_hint": "cần thêm thời gian",
+          "resulting_sentence": "To be honest, we need more time."
+        },
+        {
+          "slot_value": "it's simpler than I thought",
+          "slot_hint": "đơn giản hơn tôi nghĩ",
+          "resulting_sentence": "To be honest, it's simpler than I thought."
+        }
+      ],
+      "step3_today_prompt": "Nhìn lại hôm nay, có điều gì bạn muốn chia sẻ thật lòng nhất?"
+    },
+    {
+      "id": "zhtw-001",
+      "lang": "zh-TW",
+      "level_band": "0-A2",
+      "chunk_type": "core_frame",
+      "qc_score": 9.2,
+      "chunk_text": "我通常會...",
+      "display_script": "wǒ tōng cháng huì (ㄨㄛˇ ㄊㄨㄥ ㄔㄤˊ ㄏㄨㄟˋ)",
+      "meaning_vi": "Tôi thường sẽ... (nói thói quen tự nhiên bằng chữ Phồn thể)",
+      "l1_trap": "Ưu tiên khẩu ngữ Phồn thể tự nhiên trong đời sống, tránh văn viết quá cứng.",
+      "step1_listen": {
+        "example": "我通常會先喝杯水再開始工作。",
+        "note": "Đọc liền mạch '我通常會', nối mượt sang hành động."
+      },
+      "step2_swap_slots": [
+        {
+          "slot_value": "晚一點睡",
+          "slot_hint": "ngủ muộn hơn một chút",
+          "resulting_sentence": "我通常會晚一點睡。"
+        },
+        {
+          "slot_value": "先確認細節",
+          "slot_hint": "kiểm tra chi tiết trước",
+          "resulting_sentence": "我通常會先確認細節。"
+        },
+        {
+          "slot_value": "出門前看天氣",
+          "slot_hint": "xem thời tiết trước khi ra ngoài",
+          "resulting_sentence": "我通常會出門前看天氣。"
+        }
+      ],
+      "step3_today_prompt": "Hôm nay bạn có thói quen nào làm quen thuộc không? Thử ghép với '我通常會...'."
+    },
+    {
+      "id": "ja-001",
+      "lang": "ja",
+      "level_band": "0-A2",
+      "chunk_type": "core_frame",
+      "qc_score": 9.2,
+      "chunk_text": "〜ことが多いです",
+      "display_script": "〜ことが多いです [〜ことが多いです]",
+      "meaning_vi": "Thường hay... (thể lịch sự chuẩn mực, dùng tốt cho đời sống & công việc)",
+      "l1_trap": "Phân biệt thể lịch sự ('〜ことが多いです') với thể thường ('〜ことが多い') tùy đối tượng giao tiếp.",
+      "step1_listen": {
+        "example": "夜は早めに休むことが多いです。",
+        "note": "Nối mượt động từ thể từ điển ('休む') với 'ことが多いです'."
+      },
+      "step2_swap_slots": [
+        {
+          "slot_value": "朝コーヒーを飲む",
+          "slot_hint": "uống cà phê buổi sáng",
+          "resulting_sentence": "朝コーヒーを飲むことが多いです。"
+        },
+        {
+          "slot_value": "メモを取る",
+          "slot_hint": "ghi chú lại",
+          "resulting_sentence": "メモを取ることが多いです。"
+        },
+        {
+          "slot_value": "少し考えすぎる",
+          "slot_hint": "suy nghĩ hơi nhiều",
+          "resulting_sentence": "少し考えすぎることが多いです。"
+        }
+      ],
+      "step3_today_prompt": "Hôm nay việc gì bạn hay làm nhất? Thử ghép 1 câu với '〜ことが多いです'."
+    },
+    {
+      "id": "ko-001",
+      "lang": "ko",
+      "level_band": "0-A2",
+      "chunk_type": "core_frame",
+      "qc_score": 9.0,
+      "chunk_text": "...는 편이에요",
+      "display_script": "...는 편이에요 [neun pyeon-i-e-yo]",
+      "meaning_vi": "Thuộc kiểu / thường có xu hướng... (tự nhiên, thân thiện)",
+      "l1_trap": "Chú ý nối âm và giữ đuôi câu lịch sự thân thiện phù hợp ngữ cảnh.",
+      "step1_listen": {
+        "example": "저는 아침에 일찍 일어나는 편이에요.",
+        "note": "Nhấn nhẹ ở hành động và giữ nhịp đều ở '...는 편이에요'."
+      },
+      "step2_swap_slots": [
+        {
+          "slot_value": "조용히 생각하는",
+          "slot_hint": "suy nghĩ yên tĩnh",
+          "resulting_sentence": "저는 조용히 생각하는 편이에요."
+        },
+        {
+          "slot_value": "메모를 자주 하는",
+          "slot_hint": "thường xuyên ghi chú",
+          "resulting_sentence": "저는 메모를 자주 하는 편이에요."
+        },
+        {
+          "slot_value": "늦게 자는",
+          "slot_hint": "ngủ muộn",
+          "resulting_sentence": "저는 늦게 자는 편이에요."
+        }
+      ],
+      "step3_today_prompt": "Hôm nay bạn thấy mình thuộc kiểu thói quen nào? Thử nói 1 câu với '...는 편이에요'."
+    },
+    {
+      "id": "vi-001",
+      "lang": "vi",
+      "level_band": "0-A2",
+      "chunk_type": "core_frame",
+      "qc_score": 9.2,
+      "chunk_text": "Mình hay có thói quen...",
+      "display_script": "mình hay có thói quen — Giữ dấu thanh rõ, nhịp tự nhiên",
+      "meaning_vi": "Mình thường có thói quen... (gần gũi, tự nhiên trong đời sống)",
+      "l1_trap": "Giữ sắc thái tự nhiên đúng người nghe, tránh dùng từ quá trang trọng khi nói chuyện đời thường.",
+      "step1_listen": {
+        "example": "Mình hay có thói quen rà lại kế hoạch trước khi ngủ.",
+        "note": "Đọc mượt, ngắt nhịp hợp lý sau phần thói quen."
+      },
+      "step2_swap_slots": [
+        {
+          "slot_value": "uống trà buổi sáng",
+          "slot_hint": "uống trà buổi sáng",
+          "resulting_sentence": "Mình hay có thói quen uống trà buổi sáng."
+        },
+        {
+          "slot_value": "ghi nhanh ý tưởng",
+          "slot_hint": "ghi nhanh ý tưởng",
+          "resulting_sentence": "Mình hay có thói quen ghi nhanh ý tưởng."
+        },
+        {
+          "slot_value": "đi bộ thư giãn",
+          "slot_hint": "đi bộ thư giãn",
+          "resulting_sentence": "Mình hay có thói quen đi bộ thư giãn."
+        }
+      ],
+      "step3_today_prompt": "Hôm nay bạn có thói quen nào đáng nhớ? Thử đặt 1 câu với 'Mình hay có thói quen...'"
+    }
+  ]
+}
