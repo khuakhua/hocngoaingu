@@ -1,0 +1,217 @@
+name: Update Chunks Master JSON
+
+on:
+  workflow_dispatch:
+    inputs:
+      lang:
+        description: "Ngôn ngữ mục tiêu (en, zh-TW, ja, ko, vi)"
+        required: true
+        default: "en"
+        type: choice
+        options:
+          - en
+          - zh-TW
+          - ja
+          - ko
+          - vi
+      level_band:
+        description: "Trình độ (0-A2, A2-B2, B1-GREAT)"
+        required: true
+        default: "0-A2"
+        type: choice
+        options:
+          - 0-A2
+          - A2-B2
+          - B1-GREAT
+      chunk_text:
+        description: "Cụm từ lõi mới (ví dụ: I'm leaning toward...)"
+        required: true
+        type: string
+      display_script:
+        description: "Phiên âm / cách đọc / nhịp điệu"
+        required: true
+        type: string
+      meaning_vi:
+        description: "Nghĩa và sắc thái tiếng Việt"
+        required: true
+        type: string
+      l1_trap:
+        description: "Cảnh báo bẫy tiếng mẹ đẻ (L1 trap)"
+        required: true
+        type: string
+      example_sentence:
+        description: "Câu ví dụ hoàn chỉnh ở Bước 1"
+        required: true
+        type: string
+      slot_1_value:
+        description: "Giá trị ô thay thế 1"
+        required: true
+        type: string
+      slot_1_hint:
+        description: "Gợi ý tiếng Việt cho ô 1"
+        required: true
+        type: string
+      slot_1_sentence:
+        description: "Câu ghép hoàn chỉnh từ ô 1"
+        required: true
+        type: string
+      slot_2_value:
+        description: "Giá trị ô thay thế 2"
+        required: true
+        type: string
+      slot_2_hint:
+        description: "Gợi ý tiếng Việt cho ô 2"
+        required: true
+        type: string
+      slot_2_sentence:
+        description: "Câu ghép hoàn chỉnh từ ô 2"
+        required: true
+        type: string
+      today_prompt:
+        description: "Câu hỏi gợi mở Bước 3 (Hôm nay của tôi)"
+        required: true
+        type: string
+  repository_dispatch:
+    types: [add_chunk]
+
+permissions:
+  contents: write
+
+jobs:
+  update-chunks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Append and validate new chunk
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          CLIENT_PAYLOAD: ${{ toJson(github.event.client_payload) }}
+          IN_LANG: ${{ github.event.inputs.lang }}
+          IN_LEVEL: ${{ github.event.inputs.level_band }}
+          IN_CHUNK_TEXT: ${{ github.event.inputs.chunk_text }}
+          IN_DISPLAY_SCRIPT: ${{ github.event.inputs.display_script }}
+          IN_MEANING_VI: ${{ github.event.inputs.meaning_vi }}
+          IN_L1_TRAP: ${{ github.event.inputs.l1_trap }}
+          IN_EXAMPLE: ${{ github.event.inputs.example_sentence }}
+          IN_S1_VAL: ${{ github.event.inputs.slot_1_value }}
+          IN_S1_HINT: ${{ github.event.inputs.slot_1_hint }}
+          IN_S1_SENT: ${{ github.event.inputs.slot_1_sentence }}
+          IN_S2_VAL: ${{ github.event.inputs.slot_2_value }}
+          IN_S2_HINT: ${{ github.event.inputs.slot_2_hint }}
+          IN_S2_SENT: ${{ github.event.inputs.slot_2_sentence }}
+          IN_TODAY_PROMPT: ${{ github.event.inputs.today_prompt }}
+        run: |
+          python - << 'EOF'
+          import json
+          import os
+          import sys
+
+          path = "data/chunks-master.json"
+          with open(path, "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          chunks = data.get("chunks", [])
+          if os.environ.get("EVENT_NAME") == "repository_dispatch":
+              payload = json.loads(os.environ.get("CLIENT_PAYLOAD") or "{}")
+          else:
+              payload = {
+                  "lang": os.environ.get("IN_LANG", "en"),
+                  "level_band": os.environ.get("IN_LEVEL", "0-A2"),
+                  "chunk_text": os.environ.get("IN_CHUNK_TEXT", ""),
+                  "display_script": os.environ.get("IN_DISPLAY_SCRIPT", ""),
+                  "meaning_vi": os.environ.get("IN_MEANING_VI", ""),
+                  "l1_trap": os.environ.get("IN_L1_TRAP", ""),
+                  "step1_listen": {
+                      "example": os.environ.get("IN_EXAMPLE", ""),
+                      "note": "Nghe nhịp cụm lõi và nối mượt vào phần sau."
+                  },
+                  "step2_swap_slots": [
+                      {
+                          "slot_value": os.environ.get("IN_S1_VAL", ""),
+                          "slot_hint": os.environ.get("IN_S1_HINT", ""),
+                          "resulting_sentence": os.environ.get("IN_S1_SENT", "")
+                      },
+                      {
+                          "slot_value": os.environ.get("IN_S2_VAL", ""),
+                          "slot_hint": os.environ.get("IN_S2_HINT", ""),
+                          "resulting_sentence": os.environ.get("IN_S2_SENT", "")
+                      }
+                  ],
+                  "step3_today_prompt": os.environ.get("IN_TODAY_PROMPT", "")
+              }
+
+          lang = (payload.get("lang") or "en").strip()
+          prefix_map = {"en": "en", "zh-TW": "zhtw", "ja": "ja", "ko": "ko", "vi": "vi"}
+          prefix = prefix_map.get(lang, lang.lower().replace("-", ""))
+
+          existing_nums = []
+          for c in chunks:
+              cid = str(c.get("id", ""))
+              if cid.startswith(prefix + "-"):
+                  tail = cid.split("-", 1)[1]
+                  if tail.isdigit():
+                      existing_nums.append(int(tail))
+
+          next_num = (max(existing_nums) + 1) if existing_nums else 1
+          new_id = payload.get("id") or f"{prefix}-{next_num:03d}"
+
+          new_chunk = {
+              "id": new_id,
+              "lang": lang,
+              "level_band": payload.get("level_band") or "0-A2",
+              "chunk_type": payload.get("chunk_type") or "collocation",
+              "qc_score": float(payload.get("qc_score") or 9.2),
+              "chunk_text": (payload.get("chunk_text") or "").strip(),
+              "display_script": (payload.get("display_script") or "").strip(),
+              "meaning_vi": (payload.get("meaning_vi") or "").strip(),
+              "l1_trap": (payload.get("l1_trap") or "").strip(),
+              "step1_listen": payload.get("step1_listen") or {
+                  "example": (payload.get("example_sentence") or "").strip(),
+                  "note": "Nghe nhịp cụm lõi và nối mượt vào phần sau."
+              },
+              "step2_swap_slots": payload.get("step2_swap_slots") or [],
+              "step3_today_prompt": (payload.get("step3_today_prompt") or "").strip()
+          }
+
+          if not new_chunk["chunk_text"] or not new_chunk["meaning_vi"] or not new_chunk["l1_trap"]:
+              print("Missing required fields", file=sys.stderr)
+              sys.exit(1)
+
+          if any(c.get("id") == new_chunk["id"] for c in chunks):
+              print(f"Duplicate id: {new_chunk['id']}", file=sys.stderr)
+              sys.exit(1)
+
+          chunks.append(new_chunk)
+          data["chunks"] = chunks
+
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+
+          print(f"Added chunk {new_chunk['id']} ({lang})")
+          EOF
+
+      - name: Run validator if present
+        run: |
+          if [ -f "scripts/validate_chunks.py" ]; then
+            python scripts/validate_chunks.py data/chunks-master.json
+          fi
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/chunks-master.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore(data): auto-update data/chunks-master.json"
+            git push
+          fi
